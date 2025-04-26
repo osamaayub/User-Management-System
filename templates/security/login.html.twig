@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in!{% endblock %}
+
+{% block body %}
+<div class="min-h-screen flex items-center justify-center bg-gray-100">
+    <div class="w-full max-w-md p-8 space-y-6 bg-white rounded-lg shadow-lg">
+        <h2 class="text-3xl font-bold text-center text-gray-900">Login</h2>
+
+        {% if error %}
+            <div class="alert alert-danger mb-4 text-red-600 text-center">
+                {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+        {% endif %}
+
+        {# {% if app.user %}
+            <div class="mb-4 text-center text-green-600">
+                You are logged in as {{ app.user.email }}, <a href="{{ path('app_logout') }}" class="text-blue-500 hover:underline">Logout</a>
+            </div>
+        {% endif %} #}
+
+        <form method="post" class="space-y-4">
+            <div class="relative">
+                <label for="inputEmail" class="block text-lg font-semibold text-gray-700">Email</label>
+                <input 
+                    type="email" 
+                    value="{{ last_username }}" 
+                    name="email" 
+                    id="inputEmail" 
+                    class="w-full h-12 px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 outline-none" 
+                    placeholder="Enter your email"
+                    autocomplete="email" 
+                    required 
+                    autofocus
+                >
+            </div>
+
+            <div class="relative">
+                <label for="inputPassword" class="block text-lg font-semibold text-gray-700">Password</label>
+                <input 
+                    type="password" 
+                    name="password" 
+                    id="inputPassword" 
+                    class="w-full h-12 px-4 py-2 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-400 outline-none"
+                    autocomplete="current-password" 
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <input 
+                type="hidden" 
+                name="_csrf_token"
+                value="{{ csrf_token('authenticate') }}"
+            >
+
+            <button 
+                class="w-full py-3 mt-6 bg-blue-500 text-white font-bold rounded-lg shadow-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                type="submit">
+                Sign in
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="text-gray-600">Don't have an account? <a href="{{path('app_register')}}" class="text-blue-500 hover:underline">Sign up</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="flex flex-col items-center mt-22 w-full px-4">
+    <h1 class="text-4xl mt-16 font-bold text-blue-700 mb-8">User List</h1>
+
+    {% if app.user and app.user.id %}
+        <div class="w-full max-w-5xl mb-4 flex justify-between items-center">
+            <a href="/person/create" class="bg-purple-600 text-base text-white px-3 py-3 rounded-full font-medium shadow hover:bg-purple-700 transition duration-200">
+                Create User
+            </a>
+        </div>
+    {% endif %}
+
+    <div class="overflow-x-auto shadow-md rounded-lg w-full max-w-5xl">
+        <table class="min-w-full table-auto border-collapse">
+            <thead class="bg-blue-800 text-white">
+                <tr>
+                    <th scope="col" class="px-6 py-3 text-left text-sm font-semibold">Username</th>
+                    <th scope="col" class="px-6 py-3 text-left text-sm font-semibold">Email</th>
+                    <th scope="col" class="px-6 py-3 text-left text-sm font-semibold">Number</th>
+                    <th scope="col" class="px-6 py-3 text-left text-sm font-semibold">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                {% for user in users %}
+                    <tr class="hover:bg-gray-500 transition duration-150">
+                        <td class="px-6 py-4">{{ user.username }}</td>
+                        <td class="px-6 py-4">{{ user.email }}</td>
+                        <td class="px-6 py-4">{{user.profile ?user.profile.no:null}}</td>
+                        <td class="px-6 py-4"> <a href="{{path('single_user',{id:user.id}) }}" class="inline-block bg-purple-600 hover:bg-purple-700 text-white text-sm font-medium px-4 py-2 rounded transition duration-150">
+                                View
+                            </a>
+                           
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="3" class="px-6 py-4 text-center text-gray-500">No users found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {# Pagination Links #}
+    {% if totalPages > 1 %}
+        <div class="mt-6 flex gap-2 items-center">
+        {# To show the previous user data #}
+            {% if currentPage > 1 %}
+                <a href="?page={{ currentPage - 1 }}" class="px-3 py-1 bg-gray-200 hover:bg-gray-300 rounded text-sm">Previous</a>
+            {% endif %}
+
+            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded text-sm">
+                Page {{ currentPage }} of {{ totalPages }}
+            </span>
+            {# To show the next user data #}
+            {% if currentPage < totalPages %}
+                <a href="?page={{ currentPage + 1 }}" class="px-3 py-1 bg-gray-200 hover:bg-gray-300 rounded text-sm">Next</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+  <div class="w-full max-w-xl mx-auto mt-24 bg-white shadow-lg rounded-2xl p-10">
+    <h1 class="text-3xl font-bold text-center text-blue-600 mb-10">
+      Edit User
+    </h1>
+
+    {{ form_start(form, {'attr': {'class': 'space-y-6'}}) }}
+
+    {# Global form errors #}
+    {% if form_errors(form) %}
+      <div class="text-red-600 text-center font-medium">
+        {{ form_errors(form) }}
+      </div>
+    {% endif %}
+
+    <div>
+      <label class="block mb-1 text-gray-700 font-semibold" for="username">Username</label>
+      {{ form_widget(form.username, {'attr': {'class': 'w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400'}}) }}
+      <p class="text-red-500 text-sm mt-1">{{ form_errors(form.username) }}</p>
+    </div>
+
+    <div>
+      <label class="block mb-1 text-gray-700 font-semibold" for="email">Email</label>
+      {{ form_widget(form.email, {'attr': {'class': 'w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400'}}) }}
+      <p class="text-red-500 text-sm mt-1">{{ form_errors(form.email) }}</p>
+    </div>
+
+    <div>
+      <label class="block mb-1 text-gray-700 font-semibold" for="password">Password</label>
+      {{ form_widget(form.password, {'attr': {'class': 'w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400'}}) }}
+      <p class="text-red-500 text-sm mt-1">{{ form_errors(form.password) }}</p>
+    </div>
+
+    <div class="text-center">
+      <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white w-full text-lg font-semibold py-3 rounded-lg transition">
+       Register
+      </button>
+    </div>
+      <div class="text-center mt-4">
+            <p class="text-gray-600">Don't have an account? <a href="{{path('app_login')}}" class="text-blue-500 hover:underline">Login</a></p>
+        </div>
+
+    {{ form_end(form) }}
+  </div>
+{% endblock %}
+
